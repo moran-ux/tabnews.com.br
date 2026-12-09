@@ -25,6 +25,6 @@ module.exports = titles.map(([u, t, coins, kids], i) => {
     source_url: i % 5 === 4 ? 'https://example.com/' + slug : null,
     created_at: pub, updated_at: pub, published_at: pub, deleted_at: null,
     tabcoins: coins, tabcoins_credit: coins + 4, tabcoins_debit: -4, total_rows: titles.length,
-    owner_username: u, children_deep_count: kids,
+    owner_username: u.replace(/[^a-zA-Z0-9]/g, ""), children_deep_count: kids,
   };
 });
